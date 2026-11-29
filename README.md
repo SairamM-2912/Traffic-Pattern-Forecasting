@@ -1,222 +1,574 @@
-# TrafficSense AI – Intelligent Traffic Pattern Analysis and Forecasting System
+# 🚦 TrafficSense AI
+### Intelligent Traffic Pattern Analysis and Forecasting System
 
-> **Enterprise Full-Stack Intelligent Transportation System (ITS)**  
-> Real-world Pune traffic count dataset ingestion, exploratory spatio-temporal analytics, recursive multi-horizon machine learning forecasting, empirical percentile congestion intelligence, smart automated dispatch alerts, and Leaflet OpenStreetMap geospatial mapping.
+**Turning Traffic Data into Intelligent Decisions.**
 
----
+TrafficSense AI is a data-driven traffic intelligence platform designed to analyze historical traffic observations, identify traffic patterns, understand congestion behaviour and support traffic forecasting through data analytics and machine learning.
 
-## 1. Complete Architecture & Tech Stack
-
-- **Frontend**: React 18, TypeScript, Vite 5, Tailwind CSS, Recharts, Leaflet / OpenStreetMap, React Router v6, Lucide Icons
-- **Backend**: Python 3.10–3.13, FastAPI, Pydantic v2, SQLAlchemy, Pandas, NumPy, Scikit-learn, XGBoost, LightGBM, Statsmodels (ARIMA)
-- **Database**: Relational storage engine with SQLAlchemy ORM (SQLite local engine for instant out-of-the-box local execution, PostgreSQL-ready via `DATABASE_URL` / `.env`)
-- **Machine Learning Engine**: Recursive autoregressive multi-horizon forecasting (15m, 30m, 1h, 24h) with strict chronological train (70%) / validation (15%) / holdout test (15%) splits
-- **Protocol**: RESTful JSON with CORS configured for local development
+The platform combines data processing, exploratory analysis, machine learning techniques and interactive visualizations to transform raw traffic observations into meaningful insights for smarter transportation planning and decision-making.
 
 ---
 
-## 2. Project Directory Structure
+## 📌 Table of Contents
 
+- [Overview](#-overview)
+- [Problem Statement](#-problem-statement)
+- [Project Objectives](#-project-objectives)
+- [Key Features](#-key-features)
+- [System Architecture](#-system-architecture)
+- [Technology Stack](#-technology-stack)
+- [Dataset Information](#-dataset-information)
+- [Project Structure](#-project-structure)
+- [How It Works](#-how-it-works)
+- [Installation and Setup](#-installation-and-setup)
+- [Running the Application](#-running-the-application)
+- [Application Modules](#-application-modules)
+- [Machine Learning Approach](#-machine-learning-approach)
+- [Evaluation Metrics](#-evaluation-metrics)
+- [Future Scope](#-future-scope)
+- [Limitations](#-limitations)
+- [Dataset Attribution](#-dataset-attribution)
+- [Contributing](#-contributing)
+- [License](#-license)
+
+---
+
+## 🌐 Overview
+
+Urban traffic congestion is a growing challenge for modern cities. Understanding traffic behaviour requires more than simply collecting vehicle counts. It requires identifying patterns, analyzing historical observations, understanding junction-level variations and estimating potential future traffic conditions.
+
+TrafficSense AI aims to address this challenge through an integrated traffic analysis and forecasting platform.
+
+The system processes traffic datasets, performs data quality checks, generates analytical visualizations and provides a foundation for machine learning-based traffic forecasting and congestion intelligence.
+
+The prototype focuses on traffic observations from selected Pune junctions and demonstrates how historical transportation data can be converted into useful analytical insights.
+
+## ❗ Problem Statement
+
+Traditional traffic monitoring and analysis face several challenges:
+
+- Increasing traffic congestion in urban areas.
+- Difficulty identifying recurring traffic patterns.
+- Limited visibility into junction-wise traffic behaviour.
+- Challenges in analyzing large volumes of traffic observations.
+- Lack of accessible historical traffic visualization.
+- Difficulty identifying unusual traffic variations.
+- Need for data-driven approaches to traffic forecasting.
+
+**Our approach:** Build an intelligent platform that organizes, processes and analyzes traffic data while supporting forecasting and congestion analysis.
+
+## 🎯 Project Objectives
+
+1. Develop a centralized platform for traffic dataset management.
+2. Process and clean raw traffic observations.
+3. Identify missing values, duplicate records and timestamp gaps.
+4. Perform exploratory data analysis on historical traffic.
+5. Analyze traffic variations across junctions, directions and vehicle categories.
+6. Explore machine learning and statistical forecasting techniques.
+7. Support congestion analysis using historical observations and forecast information.
+8. Present analytical results through an interactive dashboard.
+9. Establish a scalable foundation for future smart-city traffic intelligence applications.
+
+## ✨ Key Features
+
+### 1. Dataset Management
+- Traffic dataset ingestion and management.
+- Dataset inspection and profiling.
+- Data quality assessment.
+- Missing-value and duplicate detection.
+- Processed dataset preview.
+
+### 2. Traffic Data Analytics
+- Historical traffic analysis.
+- Junction-wise traffic comparisons.
+- Vehicle-category analysis.
+- Direction-wise traffic observations.
+- Traffic trend visualization.
+- Data-driven statistical insights.
+
+### 3. Traffic Visualization
+- Interactive dashboard.
+- Historical traffic charts.
+- Junction-level analysis.
+- Traffic map visualization.
+- Visual representation of analytical results.
+
+### 4. Machine Learning and Forecasting
+- Time-series forecasting workflow.
+- Statistical and machine learning model support.
+- Historical versus predicted traffic comparison.
+- Forecast evaluation using appropriate metrics.
+
+### 5. Congestion Intelligence
+- Traffic threshold analysis.
+- Congestion classification framework.
+- Junction-level congestion assessment.
+- Rule-based alert architecture.
+- Traffic trend and unusual-pattern monitoring.
+
+*Note: The availability of individual forecasting models, alert types and interactive features depends on their implementation and validation in the current prototype.*
+
+---
+
+## 🏗️ System Architecture
+
+TrafficSense AI follows a modular full-stack architecture.
+
+```text
+             USER
+               |
+               v
+       REACT FRONTEND
+               |
+               v
+        FASTAPI BACKEND
+               |
+       +-------+-------+
+       |       |       |
+       v       v       v
+    DATA    ANALYTICS  API
+  PROCESSING  ENGINE  SERVICES
+       |       |
+       +-------+
+               |
+               v
+       MACHINE LEARNING
+          PIPELINE
+               |
+               v
+       POSTGRESQL DATABASE
+               |
+               v
+     RESULTS & VISUALIZATION
+               |
+               v
+       INTERACTIVE DASHBOARD
 ```
+
+The architecture separates the presentation layer, backend services, data processing, machine learning workflows and persistent data storage.
+
+---
+
+## 🛠️ Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Frontend | React.js, TypeScript |
+| Frontend Build Tool | Vite |
+| Styling | Tailwind CSS |
+| Routing | React Router |
+| Data Visualization | Recharts |
+| Backend | Python, FastAPI |
+| Data Processing | Pandas, NumPy |
+| Machine Learning | Scikit-learn, XGBoost, LightGBM |
+| Statistical Forecasting | Statsmodels / ARIMA |
+| Database | PostgreSQL |
+| Mapping | Leaflet, OpenStreetMap |
+| Version Control | Git, GitHub |
+
+The technology stack is modular and supports the integration of additional analytical and forecasting components.
+
+---
+
+## 📊 Dataset Information
+
+**Dataset:** Pune Heterogeneous Traffic Count Dataset
+
+The prototype uses traffic observations from selected locations in Pune, Maharashtra.
+
+### Locations Covered
+
+- Alankar Chowk
+- Jehangir Chowk
+- RTO Chowk
+
+### Dataset Characteristics
+
+- Vehicle-category traffic counts.
+- Direction-wise observations.
+- Timestamp-based traffic records.
+- Approximately five-minute observation intervals where available.
+- Historical traffic observations collected during January 2023.
+
+The dataset contains limited observation periods and may include missing intervals. Data processing therefore considers actual timestamp coverage and data quality instead of assuming continuous observations.
+
+### Data Processing Workflow
+
+```text
+Raw Traffic Dataset
+        |
+        v
+Dataset Inspection
+        |
+        v
+Data Validation
+        |
+        v
+Missing Value Detection
+        |
+        v
+Duplicate Detection
+        |
+        v
+Timestamp Gap Analysis
+        |
+        v
+Data Quality Assessment
+        |
+        v
+Processed Dataset
+        |
+        v
+Analytics and Forecasting
+```
+
+Raw data is kept separate from processed data to preserve the original observations.
+
+---
+
+## 📁 Project Structure
+
+```text
 Traffic Pattern Forecasting/
-├── start.bat                        # Windows 1-click startup (FastAPI + Vite)
-├── start.ps1                        # PowerShell 1-click startup script
-├── stop.bat                         # Windows 1-click shutdown script
-├── stop.ps1                         # PowerShell shutdown script
-├── README.md                        # Documentation & operator manual
-├── .env.example                     # Environment template (Local & PostgreSQL)
+│
+├── .agents/
 │
 ├── backend/
 │   ├── app/
-│   │   ├── main.py                  # FastAPI app factory, CORS & route registry
-│   │   ├── core/config.py           # Pydantic Settings & database configuration
-│   │   ├── db/                      # Relational database persistence
-│   │   │   ├── base.py              # SQLAlchemy Declarative Base
-│   │   │   ├── models.py            # Datasets, Models, Forecasts & Alerts tables
-│   │   │   ├── session.py           # Engine & SessionLocal (SQLite/PostgreSQL)
-│   │   │   ├── init_db.py           # Schema initialization & seed synchronizer
-│   │   │   └── crud.py              # Transactional CRUD operations
-│   │   ├── schemas/                 # Pydantic v2 schemas
-│   │   │   ├── health.py            # Diagnostic health responses
-│   │   │   ├── dataset.py           # Dataset metadata, profile & quality reports
-│   │   │   ├── analytics.py         # EDA hourly, daily, junction & vehicle schemas
-│   │   │   ├── ml.py                # Prediction requests & model summaries
-│   │   │   └── phase5.py            # Evaluation, thresholds, alerts & map schemas
-│   │   └── api/v1/endpoints/        # Versioned & modular API endpoints
-│   │       ├── health.py            # GET /api/health
-│   │       ├── datasets.py          # GET /api/datasets, upload, profile, quality, preview, download
-│   │       ├── analytics.py         # /api/analytics: overview, hourly, daily, junctions, heatmap, export
-│   │       ├── forecast.py          # /api/forecast: predict, compare, timeline, heatmap, comparison
-│   │       ├── ml.py                # /api/ml: models, performance, training status
-│   │       ├── evaluation.py        # /api/evaluation: summary, errors, residuals, by-horizon
-│   │       ├── congestion.py        # /api/congestion: thresholds, recalculate, current, forecast
-│   │       ├── alerts.py            # /api/alerts: list, generate, acknowledge, resolve
-│   │       └── map.py               # /api/map: junctions, telemetry by ID
-│   ├── tests/                       # 88 automated unit & integration tests (100% passing)
-│   ├── requirements.txt             # Backend dependencies
-│   └── run.py                       # Development server runner
+│   ├── tests/
+│   ├── requirements.txt
+│   └── .env.example
 │
-├── ml/                              # Core Machine Learning & Intelligence Services
-│   ├── data_prep.py                 # Feature engineering (lags, rolling stats, cyclical encoding)
-│   ├── models.py                    # Persistence, HistAvg, ARIMA, XGBoost, LightGBM
-│   ├── model_registry.py            # Model serialization, version tracking & manifest
-│   ├── forecasting_engine.py        # Recursive autoregressive multi-horizon inference
-│   ├── evaluation_service.py        # Out-of-sample error analysis, WAPE & reliability score
-│   ├── congestion_service.py        # Empirical P50/P75/P90 percentile calibration engine
-│   ├── alert_service.py             # 6 heuristic alert rules, composite duplicate prevention
-│   ├── map_service.py               # Verified Pune coordinates & junction telemetry mapping
-│   ├── forecast_viz_service.py      # Timeline curves with thresholds, comparison & heatmap
-│   └── saved_models/                # Serialized model artifacts (.joblib / .json)
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── .env.example
 │
 ├── data/
-│   ├── raw/pune/                    # Pune raw telemetry source archives
-│   ├── processed/pune/              # Cleaned Pune dataset, dataset profile & quality report
-│   ├── congestion/thresholds.json   # Calibrated P50/P75/P90 threshold cuts
-│   ├── alerts/alerts.json           # Persistent alert incident repository
-│   └── trafficsense.db              # SQLite relational database storage
+│   ├── raw/
+│   │   └── pune/
+│   │
+│   ├── processed/
+│   │   └── pune/
+│   │
+│   ├── congestion/
+│   │
+│   └── alerts/
 │
-└── frontend/
-    ├── src/
-    │   ├── api/                     # Typed API clients for all backend modules
-    │   ├── components/              # Modular UI components & Recharts charts
-    │   ├── pages/                   # All 7 functional dashboard views:
-    │   │   ├── OverviewPage.tsx     # Executive command summary & pulse
-    │   │   ├── TrafficMapPage.tsx   # Interactive Leaflet OpenStreetMap view
-    │   │   ├── ForecastingPage.tsx  # Multi-horizon trajectory & threshold bands
-    │   │   ├── ModelAnalysisPage.tsx# Model holdout benchmarks & residual analysis
-    │   │   ├── HistoricalPatternsPage.tsx # Hourly, daily, junction & fleet EDA
-    │   │   ├── CongestionAlertsPage.tsx # Heuristic alerts & incident management
-    │   │   └── DatasetManagementPage.tsx # Ingestion dropzone, profiling & table
-    │   └── styles/index.css         # Dark instrument theme (#070b13, #0b1120, cyan/teal)
-    └── package.json
+├── ml/
+│   ├── preprocessing/
+│   ├── reports/
+│   ├── saved_models/
+│   ├── alert_service.py
+│   ├── congestion_service.py
+│   ├── data_prep.py
+│   ├── evaluation_service.py
+│   ├── forecasting_engine.py
+│   ├── metrics.py
+│   ├── model_registry.py
+│   └── training_orchestrator.py
+│
+├── .env.example
+├── .gitignore
+├── README.md
+│
+├── start.bat
+├── start.ps1
+├── stop.bat
+└── stop.ps1
 ```
+
+*The structure above is representative of the project workspace. Individual files and subdirectories may vary as development progresses.*
 
 ---
 
-## 3. Quick Local Startup
+## ⚙️ How It Works
 
-### Option A: Windows 1-Click Launch (Recommended)
-Double-click `start.bat` or run in terminal:
-```cmd
-start.bat
+TrafficSense AI follows a structured data-to-intelligence workflow.
+
+**Step 1 – Data Ingestion**
+
+Historical traffic datasets are loaded into the platform.
+
+**Step 2 – Data Preprocessing**
+
+Raw observations are inspected, validated and processed. Data quality issues such as missing values, duplicate records and timestamp gaps are identified.
+
+**Step 3 – Exploratory Data Analysis**
+
+Traffic observations are analyzed across available junctions, directions, vehicle categories and time periods.
+
+**Step 4 – Model Preparation**
+
+Suitable historical observations are prepared for statistical and machine learning forecasting workflows.
+
+**Step 5 – Forecasting**
+
+Supported forecasting models generate traffic estimates using available historical information.
+
+**Step 6 – Congestion Intelligence**
+
+Traffic observations and available forecast information can be evaluated against traffic thresholds to support congestion analysis.
+
+**Step 7 – Visualization**
+
+Analytical outputs are presented through the interactive dashboard.
+
+---
+
+## 💻 Installation and Setup
+
+### Prerequisites
+
+Ensure the following software is installed:
+
+- Python 3.10 or later (subject to project dependency compatibility).
+- Node.js and npm.
+- PostgreSQL.
+- Git.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/TrafficSense-AI.git
 ```
 
-### Option B: PowerShell 1-Click Launch
+```bash
+cd TrafficSense-AI
+```
+
+### 2. Backend Setup
+
+Create a Python virtual environment:
+
+```bash
+cd backend
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+Install the backend dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Frontend Setup
+
+Open a separate terminal:
+
+```bash
+cd frontend
+npm install
+```
+
+### 4. Environment Configuration
+
+Create local environment files using the supplied templates:
+
+- Root `.env.example`
+- `backend/.env.example`
+- `frontend/.env.example`
+
+Copy the relevant templates to their corresponding local `.env` files and configure your own local database connection and application settings.
+
+Do not commit actual environment files or private credentials.
+
+### 5. Database Configuration
+
+Ensure PostgreSQL is installed and running.
+
+Create the project database and configure the local application settings according to the backend database configuration.
+
+Apply the database migrations if provided by the project.
+
+---
+
+## ▶️ Running the Application
+
+The project includes Windows startup scripts.
+
+From the project root, run:
+
 ```powershell
 .\start.ps1
 ```
 
-### Option C: Manual Launch
-1. **Start Backend**:
-   ```cmd
-   python backend/run.py
-   ```
-2. **Start Frontend** (in a separate terminal):
-   ```cmd
-   npm --prefix frontend run dev
-   ```
+Alternatively, use:
 
-### Stopping Services
-Double-click `stop.bat` or run:
+```cmd
+start.bat
+```
+
+For stopping the application, use:
+
 ```powershell
 .\stop.ps1
 ```
 
----
+Or:
 
-## 4. Local URLs & Endpoints
-
-| Service | Local URL | Description |
-| :--- | :--- | :--- |
-| **Frontend Dashboard** | `http://localhost:5173` | React 18 + Vite Web Dashboard |
-| **Backend API Gateway** | `http://localhost:8000` | FastAPI ASGI Server |
-| **Interactive API Docs** | `http://localhost:8000/docs` | Swagger UI documentation |
-| **ReDoc Documentation** | `http://localhost:8000/redoc` | OpenAPI specification viewer |
-| **System Health Probe** | `http://localhost:8000/api/health` | Comprehensive subsystem health JSON |
-
----
-
-## 5. Functional Capabilities Matrix
-
-### A. Dataset Management (`/datasets`)
-- Drag-and-drop or file selector upload for CSV and ZIP archives.
-- Automated path traversal security check (ZipSlip mitigation).
-- Comprehensive dataset profiling (columns, types, record count, null counts, detected junctions).
-- Data quality health scoring (0–100%) checking missing values, duplicate timestamps, and anomalous negatives.
-- Paginated table preview with live text search and CSV export download.
-
-### B. Exploratory Data Analysis (`/history`)
-- Diurnal hourly profile line chart and peak-hour detection.
-- Daily aggregation volume curves.
-- Comparative junction modal breakdown (Alankar, Jehangir, RTO Chowk).
-- Fleet composition pie/bar charts (Two Wheeler, Auto Rickshaw, Car, Bus, Truck).
-- Date vs. Hour intensity heatmap grid.
-- Statistical metrics (Mean, Std, Median, Min, Max, Skewness, IQR) and rule-derived factual insights.
-
-### C. Machine Learning Engine (`/models`)
-- **Algorithms:** Baseline Persistence, Historical Average, ARIMA (Statsmodels), XGBoost Regressor, LightGBM Regressor.
-- Strict chronological 70% train / 15% validation / 15% holdout test evaluation.
-- Hyperparameter tuning, model serialization (`ml/saved_models/`), and model registry manifest tracking.
-- Test holdout benchmarking reporting MAE, RMSE, WAPE, and $R^2$.
-
-### D. Traffic Forecasting (`/forecasting`)
-- Multi-horizon inference: **15 Min** (1 step), **30 Min** (2 steps), **1 Hour** (4 steps), **24 Hours** (96 steps).
-- Continuous Forecast Timeline curve with observed telemetry anchor and projected trajectory.
-- Empirical $P_{50}, P_{75}, P_{90}$ threshold band overlays.
-- Multi-corridor side-by-side comparison across Pune junctions.
-- Time-of-day vs. junction intensity matrix heatmap.
-
-### E. Congestion Intelligence (`/alerts`)
-- Empirical percentile calibration engine calculating $P_{50}$ (Low cutoff), $P_{75}$ (Moderate cutoff), and $P_{90}$ (Severe cutoff) per junction.
-- Live classification of observed and forecasted volumes into `LOW`, `MODERATE`, `HIGH`, `SEVERE`.
-- Trajectory trend classification (`INCREASING`, `DECREASING`, `STABLE`), expected peak interval, and duration.
-- Automated recalculation endpoint: `POST /api/congestion/thresholds/recalculate`.
-
-### F. Smart Automated Alerts (`/alerts`)
-- 6 heuristic rule triggers: Severe Congestion, Upcoming Congestion, Rapid Traffic Increase, Unusual Pattern Divergence, Forecast Reliability Warning, Data Quality Warning.
-- Idempotent composite key hashing preventing duplicate alert generation.
-- Complete lifecycle management: `active` $\to$ `acknowledged` $\to$ `resolved`.
-
-### G. Geospatial Traffic Map (`/map`)
-- Leaflet + OpenStreetMap engine centered on Pune metropolitan core (`18.5302° N, 73.8722° E`).
-- Ground truth verified coordinates:
-  - **Alankar Chowk:** `18.5284° N, 73.8741° E`
-  - **Jehangir Chowk:** `18.5312° N, 73.8778° E`
-  - **RTO Chowk:** `18.5308° N, 73.8647° E`
-- Dynamic status markers colored by congestion severity (`LOW`: emerald, `MODERATE`: cyan, `HIGH`: amber, `SEVERE`: rose) with incident count badges.
-- Click-to-inspect corridor telemetry drawer.
-
----
-
-## 6. Database Configuration (PostgreSQL / SQLite)
-
-The platform includes a database layer in `backend/app/db/`:
-- **Default (Local)**: Automatically creates and uses SQLite database at `data/trafficsense.db` with 4 relational tables (`datasets_metadata`, `ml_models_registry`, `forecast_history`, `smart_alerts_history`).
-- **PostgreSQL**: To connect an external or local PostgreSQL server, configure `.env`:
-  ```ini
-  USE_POSTGRES=true
-  POSTGRES_SERVER=localhost
-  POSTGRES_PORT=5432
-  POSTGRES_USER=postgres
-  POSTGRES_PASSWORD=your_password
-  POSTGRES_DB=trafficsense_db
-  # or provide direct connection string:
-  DATABASE_URL=postgresql://postgres:your_password@localhost:5432/trafficsense_db
-  ```
-
----
-
-## 7. Verification & Automated Testing
-
-### Backend Test Suite (88/88 Passing)
-Run all unit and integration tests:
 ```cmd
-python -m pytest backend/tests/ -v
+stop.bat
 ```
 
-### Frontend Build & Type Check
-Verify TypeScript compilation and production bundle:
-```cmd
-npm --prefix frontend run build
-```
-*(Produces clean production assets in `frontend/dist/` with zero TypeScript errors)*
+### Local Development URLs
+
+| Service | Address |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend | http://localhost:8000 |
+| FastAPI Documentation | http://localhost:8000/docs |
+
+Actual ports may depend on your local environment configuration.
+
+---
+
+## 📈 Application Modules
+
+The platform is organized into the following major functional areas:
+
+| Module | Purpose |
+|---|---|
+| Overview | Central traffic analytics dashboard |
+| Traffic Map | Geographic traffic visualization |
+| Forecasting | Traffic prediction and forecast analysis |
+| Model Analysis | Model evaluation and performance analysis |
+| Historical Patterns | Historical traffic trend exploration |
+| Congestion Alerts | Congestion intelligence and alert monitoring |
+| Dataset Management | Dataset ingestion, inspection and processing |
+
+---
+
+## 🤖 Machine Learning Approach
+
+TrafficSense AI is designed to support multiple forecasting approaches.
+
+### Candidate Models
+
+**ARIMA**
+
+Statistical time-series forecasting for suitable historical traffic sequences.
+
+**XGBoost**
+
+Gradient-boosted decision trees for structured traffic features.
+
+**LightGBM**
+
+Efficient gradient-boosting approach for tabular traffic data.
+
+**LSTM**
+
+A recurrent neural network approach that may be explored when sufficient sequential observations are available.
+
+### Model Evaluation
+
+Forecasting models are evaluated using chronological data splitting to reduce information leakage.
+
+The evaluation framework includes:
+
+- Training data.
+- Validation data.
+- Testing data.
+- Actual versus predicted comparisons.
+
+Models should only be evaluated for datasets and forecast horizons that have sufficient valid observations.
+
+---
+
+## 📐 Evaluation Metrics
+
+The project uses or is designed to support the following forecasting evaluation metrics:
+
+| Metric | Purpose |
+|---|---|
+| MAE | Measures average absolute prediction error |
+| RMSE | Gives greater weight to larger prediction errors |
+| WAPE | Measures weighted absolute percentage error |
+
+No model accuracy or performance score is claimed in this documentation. Actual evaluation results should be taken from executed experiments.
+
+---
+
+## 🚀 Future Scope
+
+TrafficSense AI can be extended through the following capabilities:
+
+1. Real-time traffic camera integration.
+2. Live traffic data ingestion.
+3. GPS and IoT-based traffic monitoring.
+4. Integration with additional urban traffic datasets.
+5. Advanced deep learning forecasting.
+6. Improved congestion prediction.
+7. Automated notification integrations.
+8. Intelligent traffic signal coordination.
+9. Multi-city traffic analytics.
+10. Integration with smart-city transportation infrastructure.
+
+---
+
+## ⚠️ Limitations
+
+- The current dataset represents selected Pune junctions rather than the entire city.
+- Historical observations cover limited recording periods.
+- Missing intervals can affect trend analysis and forecasting.
+- Model performance depends on data quality and available historical observations.
+- Real-time traffic monitoring requires additional live data sources.
+- Forecasting capabilities must be validated against actual test observations before operational use.
+
+TrafficSense AI is a prototype and should not be treated as a replacement for certified traffic-control or emergency-management systems.
+
+---
+
+## 📚 Dataset Attribution
+
+This project uses the following publicly published dataset:
+
+**Heterogeneous Traffic Count Dataset, Pune**
+
+- Authors: Ashwini Matange and Jibi Abraham.
+- Repository: Mendeley Data.
+- Version: 1.
+- DOI: https://doi.org/10.17632/xnf2k6n288.1
+- Licence: Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+Please retain the original dataset attribution and licence information when redistributing the dataset.
+
+---
+
+## 🤝 Contributing
+
+Contributions, suggestions and improvements are welcome.
+
+To contribute:
+
+1. Fork the repository.
+2. Create a new feature branch.
+3. Make your changes.
+4. Test your changes.
+5. Submit a pull request with a clear description.
+
+Please avoid committing environment files, private credentials, local databases or unrelated generated files.
+
+---
+
+## 📄 License
+
+The project's source-code licence should be specified by the project owner before public distribution.
+
+The dataset has its own separate CC BY 4.0 licence. Its licence does not automatically determine the licence of this project's source code.
+
+---
+
+## ⭐ Acknowledgement
+
+TrafficSense AI demonstrates how data analytics, machine learning and interactive visualization can contribute to a more intelligent approach to understanding urban traffic patterns.
+
+**TrafficSense AI – From Traffic Data to Intelligent Decisions.**
