@@ -20,13 +20,18 @@ LOCAL_DB_FILE = DATA_DIR / "trafficsense.db"
 
 # Determine database connection URL
 postgres_url = os.getenv("DATABASE_URL") or settings.SQLALCHEMY_DATABASE_URI
+# Normalize postgres:// to postgresql:// for SQLAlchemy 1.4+ / 2.0+ compatibility (Render/Heroku/Neon convention)
+if postgres_url and postgres_url.startswith("postgres://"):
+    postgres_url = postgres_url.replace("postgres://", "postgresql://", 1)
+
 engine = None
 active_dialect = "sqlite"
 
 # Try PostgreSQL first if requested and available
-if os.getenv("USE_POSTGRES", "false").lower() in ("true", "1", "t"):
+should_use_postgres = os.getenv("USE_POSTGRES", "false").lower() in ("true", "1", "t") or bool(os.getenv("DATABASE_URL"))
+if should_use_postgres:
     try:
-        pg_engine = create_engine(postgres_url, pool_pre_ping=True, connect_args={"connect_timeout": 3})
+        pg_engine = create_engine(postgres_url, pool_pre_ping=True, connect_args={"connect_timeout": 5})
         with pg_engine.connect() as conn:
             conn.execute(text("SELECT 1"))
         engine = pg_engine

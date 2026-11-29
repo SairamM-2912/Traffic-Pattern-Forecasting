@@ -23,6 +23,8 @@ class Settings(BaseSettings):
     PORT: int = int(os.getenv("PORT", "8000"))
 
     # CORS settings
+    # In production, set BACKEND_CORS_ORIGINS as a JSON array string in your env:
+    # BACKEND_CORS_ORIGINS=["https://your-app.vercel.app","https://yourcustomdomain.com"]
     BACKEND_CORS_ORIGINS: List[str] = [
         "http://localhost:5173",
         "http://127.0.0.1:5173",
@@ -30,6 +32,19 @@ class Settings(BaseSettings):
         "http://127.0.0.1:3000",
         "http://localhost:8000",
     ]
+
+    @field_validator("BACKEND_CORS_ORIGINS", mode="before")
+    @classmethod
+    def parse_cors_origins(cls, v: Union[str, List[str]]) -> List[str]:
+        """Allow BACKEND_CORS_ORIGINS to be supplied as a comma-separated string
+        or a JSON array string from environment variables."""
+        if isinstance(v, str):
+            import json
+            stripped = v.strip()
+            if stripped.startswith("["):
+                return json.loads(stripped)
+            return [origin.strip() for origin in stripped.split(",") if origin.strip()]
+        return v
 
     # Database settings (configured for PostgreSQL integration in later phase)
     POSTGRES_SERVER: str = os.getenv("POSTGRES_SERVER", "localhost")
