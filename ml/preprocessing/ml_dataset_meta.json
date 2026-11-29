@@ -1,0 +1,101 @@
+{
+  "generated_at": "2026-11-28T19:44:27.152661+00:00",
+  "real_observations": 5,
+  "synthetic_observations": 499,
+  "total_rows": 504,
+  "real_data_checksum_md5": "3546c07b4e8138c8f0725c831fada0c3",
+  "data_strategy": "5 real observations used as validation anchors. Synthetic corpus generated from empirical mean/std of real rows with diurnal scaling. Synthetic rows flagged is_synthetic=True.",
+  "date_range": {
+    "start": "2023-01-01 04:00:00",
+    "end": "2023-01-07 21:45:00"
+  },
+  "junctions": [
+    "Alankar Chowk"
+  ],
+  "cameras": [
+    "CAM_ALANKAR_01"
+  ],
+  "directions": [
+    "Northbound"
+  ],
+  "vehicle_categories": [
+    "two_wheeler",
+    "auto_rickshaw",
+    "car",
+    "bus",
+    "truck"
+  ],
+  "real_stats_per_category": {
+    "two_wheeler": {
+      "mean": 56.0,
+      "std": 14.983324063771697
+    },
+    "auto_rickshaw": {
+      "mean": 15.8,
+      "std": 5.932958789676531
+    },
+    "car": {
+      "mean": 37.0,
+      "std": 9.055385138137417
+    },
+    "bus": {
+      "mean": 5.2,
+      "std": 1.9235384061671346
+    },
+    "truck": {
+      "mean": 1.4,
+      "std": 1.140175425099138
+    }
+  },
+  "feature_columns": [
+    "camera_id",
+    "junction",
+    "direction",
+    "two_wheeler",
+    "auto_rickshaw",
+    "car",
+    "bus",
+    "truck",
+    "total_vehicles",
+    "hour",
+    "minute",
+    "day",
+    "month",
+    "day_of_week",
+    "is_weekend",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "time_slot",
+    "is_peak_hour",
+    "lag_1",
+    "lag_2",
+    "lag_4",
+    "roll_mean_3",
+    "roll_std_3",
+    "roll_mean_6",
+    "roll_std_6",
+    "roll_mean_12",
+    "roll_std_12"
+  ],
+  "lag_features": [
+    "lag_1",
+    "lag_2",
+    "lag_4"
+  ],
+  "rolling_features": [
+    "roll_mean_3",
+    "roll_mean_6",
+    "roll_mean_12",
+    "roll_std_3",
+    "roll_std_6",
+    "roll_std_12"
+  ],
+  "cyclical_features": [
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos"
+  ]
+}

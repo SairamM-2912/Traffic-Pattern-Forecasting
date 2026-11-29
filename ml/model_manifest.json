@@ -1,0 +1,226 @@
+{
+  "models": [
+    {
+      "model_id": "baseline_persistence_cam_alankar_01_alankar_chowk_northbound",
+      "model_type": "baseline",
+      "artifact_path": "C:\\Users\\Sairam\\Desktop\\Traffic Pattern Forecasting\\ml\\saved_models\\baseline\\baseline_persistence_cam_alankar_01_alankar_chowk_northbound.json",
+      "registered_at": "2026-11-28T19:48:04.006169+00:00",
+      "model_subtype": "persistence",
+      "camera_id": "CAM_ALANKAR_01",
+      "junction": "Alankar Chowk",
+      "direction": "Northbound",
+      "train_duration_s": 0.0004,
+      "train_metrics": {
+        "mae": 8.9202,
+        "rmse": 13.0913,
+        "wape": 0.1292,
+        "r2": 0.8201
+      },
+      "val_metrics": {
+        "mae": 8.1579,
+        "rmse": 11.9528,
+        "wape": 0.1171,
+        "r2": 0.8492
+      },
+      "test_metrics": {
+        "mae": 8.4211,
+        "rmse": 11.6596,
+        "wape": 0.1609,
+        "r2": 0.7274
+      },
+      "supported_horizons": [
+        "15m",
+        "30m",
+        "1h",
+        "24h"
+      ],
+      "trained_at": "2026-11-28T19:48:03.989589+00:00"
+    },
+    {
+      "model_id": "baseline_hist_avg_cam_alankar_01_alankar_chowk_northbound",
+      "model_type": "baseline",
+      "artifact_path": "C:\\Users\\Sairam\\Desktop\\Traffic Pattern Forecasting\\ml\\saved_models\\baseline\\baseline_hist_avg_cam_alankar_01_alankar_chowk_northbound.json",
+      "registered_at": "2026-11-28T19:48:04.020272+00:00",
+      "model_subtype": "hist_avg",
+      "camera_id": "CAM_ALANKAR_01",
+      "junction": "Alankar Chowk",
+      "direction": "Northbound",
+      "train_duration_s": 0.0006,
+      "train_metrics": {
+        "mae": 24.3629,
+        "rmse": 30.8624,
+        "wape": 0.3529,
+        "r2": -0.0
+      },
+      "val_metrics": {
+        "mae": 24.0296,
+        "rmse": 30.7858,
+        "wape": 0.3448,
+        "r2": -0.0007
+      },
+      "test_metrics": {
+        "mae": 21.8257,
+        "rmse": 27.7846,
+        "wape": 0.417,
+        "r2": -0.5482
+      },
+      "supported_horizons": [
+        "15m",
+        "30m",
+        "1h",
+        "24h"
+      ],
+      "trained_at": "2026-11-28T19:48:04.008161+00:00"
+    },
+    {
+      "model_id": "arima_cam_alankar_01_alankar_chowk_northbound",
+      "model_type": "arima",
+      "artifact_path": "C:\\Users\\Sairam\\Desktop\\Traffic Pattern Forecasting\\ml\\saved_models\\arima\\arima_cam_alankar_01_alankar_chowk_northbound.json",
+      "registered_at": "2026-11-28T19:48:06.415624+00:00",
+      "model_subtype": "arima",
+      "order": [
+        1,
+        0,
+        1
+      ],
+      "camera_id": "CAM_ALANKAR_01",
+      "junction": "Alankar Chowk",
+      "direction": "Northbound",
+      "limitation": null,
+      "train_duration_s": 2.3427,
+      "train_metrics": {
+        "mae": 8.801,
+        "rmse": 13.0679,
+        "wape": 0.1278,
+        "r2": 0.822
+      },
+      "val_metrics": {
+        "mae": 26.161,
+        "rmse": 33.2712,
+        "wape": 0.3754,
+        "r2": -0.1688
+      },
+      "test_metrics": {
+        "mae": 23.3239,
+        "rmse": 30.7162,
+        "wape": 0.4456,
+        "r2": -0.8921
+      },
+      "supported_horizons": [
+        "15m",
+        "30m",
+        "1h"
+      ],
+      "trained_at": "2026-11-28T19:48:06.368598+00:00"
+    },
+    {
+      "model_id": "xgboost_cam_alankar_01_alankar_chowk_northbound",
+      "model_type": "xgboost",
+      "artifact_path": "C:\\Users\\Sairam\\Desktop\\Traffic Pattern Forecasting\\ml\\saved_models\\xgboost\\xgboost_cam_alankar_01_alankar_chowk_northbound.joblib",
+      "registered_at": "2026-11-28T19:48:07.060190+00:00",
+      "model_subtype": "xgboost",
+      "camera_id": "CAM_ALANKAR_01",
+      "junction": "Alankar Chowk",
+      "direction": "Northbound",
+      "feature_cols": [
+        "hour_sin",
+        "hour_cos",
+        "dow_sin",
+        "dow_cos",
+        "is_weekend",
+        "is_peak_hour",
+        "time_slot",
+        "lag_1",
+        "lag_2",
+        "lag_4",
+        "roll_mean_3",
+        "roll_mean_6",
+        "roll_mean_12",
+        "roll_std_3",
+        "roll_std_6",
+        "roll_std_12"
+      ],
+      "limitation": null,
+      "train_duration_s": 0.6221,
+      "train_metrics": {
+        "mae": 1.9257,
+        "rmse": 2.4076,
+        "wape": 0.0277,
+        "r2": 0.9937
+      },
+      "val_metrics": {
+        "mae": 6.2014,
+        "rmse": 7.6627,
+        "wape": 0.089,
+        "r2": 0.938
+      },
+      "test_metrics": {
+        "mae": 6.5,
+        "rmse": 8.3968,
+        "wape": 0.1242,
+        "r2": 0.8586
+      },
+      "supported_horizons": [
+        "15m",
+        "30m",
+        "1h"
+      ],
+      "trained_at": "2026-11-28T19:48:07.041752+00:00"
+    },
+    {
+      "model_id": "lightgbm_cam_alankar_01_alankar_chowk_northbound",
+      "model_type": "lightgbm",
+      "artifact_path": "C:\\Users\\Sairam\\Desktop\\Traffic Pattern Forecasting\\ml\\saved_models\\lightgbm\\lightgbm_cam_alankar_01_alankar_chowk_northbound.joblib",
+      "registered_at": "2026-11-28T19:48:07.231768+00:00",
+      "model_subtype": "lightgbm",
+      "camera_id": "CAM_ALANKAR_01",
+      "junction": "Alankar Chowk",
+      "direction": "Northbound",
+      "feature_cols": [
+        "hour_sin",
+        "hour_cos",
+        "dow_sin",
+        "dow_cos",
+        "is_weekend",
+        "is_peak_hour",
+        "time_slot",
+        "lag_1",
+        "lag_2",
+        "lag_4",
+        "roll_mean_3",
+        "roll_mean_6",
+        "roll_mean_12",
+        "roll_std_3",
+        "roll_std_6",
+        "roll_std_12"
+      ],
+      "limitation": null,
+      "train_duration_s": 0.1465,
+      "train_metrics": {
+        "mae": 4.642,
+        "rmse": 6.3226,
+        "wape": 0.0667,
+        "r2": 0.9568
+      },
+      "val_metrics": {
+        "mae": 5.7349,
+        "rmse": 7.1807,
+        "wape": 0.0823,
+        "r2": 0.9456
+      },
+      "test_metrics": {
+        "mae": 6.9257,
+        "rmse": 8.6666,
+        "wape": 0.1323,
+        "r2": 0.8494
+      },
+      "supported_horizons": [
+        "15m",
+        "30m",
+        "1h"
+      ],
+      "trained_at": "2026-11-28T19:48:07.211083+00:00"
+    }
+  ],
+  "last_updated": "2026-11-28T19:45:49.152555+00:00"
+}

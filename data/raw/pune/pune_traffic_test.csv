@@ -1,0 +1,7 @@
+Timestamp,Camera_ID,Junction,Direction,Two_Wheeler,Auto_Rickshaw,Car,Bus,Truck
+2023-01-01 08:00:00,CAM_ALANKAR_01,Alankar Chowk,Northbound,45,12,30,4,2.0
+2023-01-01 08:15:00,CAM_ALANKAR_01,Alankar Chowk,Northbound,62,18,42,6,1.0
+2023-01-01 08:30:00,CAM_ALANKAR_01,Alankar Chowk,Northbound,78,25,50,8,
+2023-01-01 08:30:00,CAM_ALANKAR_01,Alankar Chowk,Northbound,78,25,50,8,
+2023-01-01 08:45:00,CAM_ALANKAR_01,Alankar Chowk,Northbound,55,14,35,5,3.0
+2023-01-01 09:00:00,CAM_ALANKAR_01,Alankar Chowk,Northbound,40,10,28,3,1.0

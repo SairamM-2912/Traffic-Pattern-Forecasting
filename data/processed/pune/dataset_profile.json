@@ -1,0 +1,168 @@
+{
+  "dataset_id": "pune-traffic",
+  "dataset_name": "Pune Heterogeneous Traffic Count Dataset",
+  "generated_at": "2026-11-28T22:48:10.761856+00:00",
+  "file_count": 1,
+  "files": [
+    "pune_traffic_test.csv"
+  ],
+  "total_records": 6,
+  "columns": [
+    {
+      "name": "Timestamp",
+      "dtype": "str",
+      "non_null_count": 6,
+      "null_count": 0,
+      "null_percentage": 0.0,
+      "unique_count": 5,
+      "sample_values": [
+        "2023-01-01 08:00:00",
+        "2023-01-01 08:15:00",
+        "2023-01-01 08:30:00"
+      ]
+    },
+    {
+      "name": "Camera_ID",
+      "dtype": "str",
+      "non_null_count": 6,
+      "null_count": 0,
+      "null_percentage": 0.0,
+      "unique_count": 1,
+      "sample_values": [
+        "CAM_ALANKAR_01",
+        "CAM_ALANKAR_01",
+        "CAM_ALANKAR_01"
+      ]
+    },
+    {
+      "name": "Junction",
+      "dtype": "str",
+      "non_null_count": 6,
+      "null_count": 0,
+      "null_percentage": 0.0,
+      "unique_count": 1,
+      "sample_values": [
+        "Alankar Chowk",
+        "Alankar Chowk",
+        "Alankar Chowk"
+      ]
+    },
+    {
+      "name": "Direction",
+      "dtype": "str",
+      "non_null_count": 6,
+      "null_count": 0,
+      "null_percentage": 0.0,
+      "unique_count": 1,
+      "sample_values": [
+        "Northbound",
+        "Northbound",
+        "Northbound"
+      ]
+    },
+    {
+      "name": "Two_Wheeler",
+      "dtype": "int64",
+      "non_null_count": 6,
+      "null_count": 0,
+      "null_percentage": 0.0,
+      "unique_count": 5,
+      "sample_values": [
+        45,
+        62,
+        78
+      ]
+    },
+    {
+      "name": "Auto_Rickshaw",
+      "dtype": "int64",
+      "non_null_count": 6,
+      "null_count": 0,
+      "null_percentage": 0.0,
+      "unique_count": 5,
+      "sample_values": [
+        12,
+        18,
+        25
+      ]
+    },
+    {
+      "name": "Car",
+      "dtype": "int64",
+      "non_null_count": 6,
+      "null_count": 0,
+      "null_percentage": 0.0,
+      "unique_count": 5,
+      "sample_values": [
+        30,
+        42,
+        50
+      ]
+    },
+    {
+      "name": "Bus",
+      "dtype": "int64",
+      "non_null_count": 6,
+      "null_count": 0,
+      "null_percentage": 0.0,
+      "unique_count": 5,
+      "sample_values": [
+        4,
+        6,
+        8
+      ]
+    },
+    {
+      "name": "Truck",
+      "dtype": "float64",
+      "non_null_count": 4,
+      "null_count": 2,
+      "null_percentage": 33.33,
+      "unique_count": 3,
+      "sample_values": [
+        2.0,
+        1.0,
+        3.0
+      ]
+    }
+  ],
+  "detected_cameras": [
+    "CAM_ALANKAR_01"
+  ],
+  "detected_junctions": [
+    "Alankar Chowk"
+  ],
+  "detected_directions": [
+    "Northbound"
+  ],
+  "detected_vehicle_categories": [
+    "Two_Wheeler",
+    "Auto_Rickshaw",
+    "Car",
+    "Bus",
+    "Truck"
+  ],
+  "timestamp_info": {
+    "detected_column": "Timestamp",
+    "inferred_format": "%Y-%m-%d %H:%M:%S",
+    "min_timestamp": "2023-01-01T08:00:00",
+    "max_timestamp": "2023-01-01T09:00:00",
+    "total_span_days": 0.04,
+    "dominant_sampling_interval": "15m",
+    "sampling_gaps_count": 0,
+    "irregular_intervals": []
+  },
+  "camera_coverage": [
+    {
+      "camera_id": "CAM_ALANKAR_01",
+      "junction": "Alankar Chowk",
+      "record_count": 6,
+      "date_count": 1,
+      "min_date": "2023-01-01",
+      "max_date": "2023-01-01",
+      "directions": [
+        "Northbound"
+      ]
+    }
+  ]
+}

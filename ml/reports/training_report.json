@@ -1,0 +1,136 @@
+{
+  "pipeline_run_at": "2026-11-28T19:48:07.233118+00:00",
+  "data_strategy": "5 real observations used as validation anchors. Synthetic corpus generated from empirical mean/std of real rows with diurnal scaling. Synthetic rows flagged is_synthetic=True.",
+  "total_rows": 504,
+  "real_observations": 5,
+  "synthetic_observations": 499,
+  "results": [
+    {
+      "camera_id": "CAM_ALANKAR_01",
+      "junction": "Alankar Chowk",
+      "direction": "Northbound",
+      "n_train": 352,
+      "n_val": 76,
+      "n_test": 76,
+      "models": {
+        "baseline_persistence": {
+          "model_id": "baseline_persistence_cam_alankar_01_alankar_chowk_northbound",
+          "train": {
+            "mae": 8.9202,
+            "rmse": 13.0913,
+            "wape": 0.1292,
+            "r2": 0.8201
+          },
+          "val": {
+            "mae": 8.1579,
+            "rmse": 11.9528,
+            "wape": 0.1171,
+            "r2": 0.8492
+          },
+          "test": {
+            "mae": 8.4211,
+            "rmse": 11.6596,
+            "wape": 0.1609,
+            "r2": 0.7274
+          },
+          "duration_s": 0.0004,
+          "limitation": null
+        },
+        "baseline_hist_avg": {
+          "model_id": "baseline_hist_avg_cam_alankar_01_alankar_chowk_northbound",
+          "train": {
+            "mae": 24.3629,
+            "rmse": 30.8624,
+            "wape": 0.3529,
+            "r2": -0.0
+          },
+          "val": {
+            "mae": 24.0296,
+            "rmse": 30.7858,
+            "wape": 0.3448,
+            "r2": -0.0007
+          },
+          "test": {
+            "mae": 21.8257,
+            "rmse": 27.7846,
+            "wape": 0.417,
+            "r2": -0.5482
+          },
+          "duration_s": 0.0006,
+          "limitation": null
+        },
+        "arima": {
+          "model_id": "arima_cam_alankar_01_alankar_chowk_northbound",
+          "train": {
+            "mae": 8.801,
+            "rmse": 13.0679,
+            "wape": 0.1278,
+            "r2": 0.822
+          },
+          "val": {
+            "mae": 26.161,
+            "rmse": 33.2712,
+            "wape": 0.3754,
+            "r2": -0.1688
+          },
+          "test": {
+            "mae": 23.3239,
+            "rmse": 30.7162,
+            "wape": 0.4456,
+            "r2": -0.8921
+          },
+          "duration_s": 2.3427,
+          "limitation": null
+        },
+        "xgboost": {
+          "model_id": "xgboost_cam_alankar_01_alankar_chowk_northbound",
+          "train": {
+            "mae": 1.9257,
+            "rmse": 2.4076,
+            "wape": 0.0277,
+            "r2": 0.9937
+          },
+          "val": {
+            "mae": 6.2014,
+            "rmse": 7.6627,
+            "wape": 0.089,
+            "r2": 0.938
+          },
+          "test": {
+            "mae": 6.5,
+            "rmse": 8.3968,
+            "wape": 0.1242,
+            "r2": 0.8586
+          },
+          "duration_s": 0.6221,
+          "limitation": null
+        },
+        "lightgbm": {
+          "model_id": "lightgbm_cam_alankar_01_alankar_chowk_northbound",
+          "train": {
+            "mae": 4.642,
+            "rmse": 6.3226,
+            "wape": 0.0667,
+            "r2": 0.9568
+          },
+          "val": {
+            "mae": 5.7349,
+            "rmse": 7.1807,
+            "wape": 0.0823,
+            "r2": 0.9456
+          },
+          "test": {
+            "mae": 6.9257,
+            "rmse": 8.6666,
+            "wape": 0.1323,
+            "r2": 0.8494
+          },
+          "duration_s": 0.1465,
+          "limitation": null
+        }
+      },
+      "best_model": "xgboost",
+      "best_mae": 6.5
+    }
+  ]
+}

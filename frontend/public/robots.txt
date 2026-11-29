@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Allow: /traffic-map
+Allow: /forecasting
+Allow: /model-analysis
+Allow: /historical-patterns
+Allow: /congestion-alerts
+Allow: /dataset-management
+Allow: /privacy-policy
+Allow: /terms-and-conditions
+
+# Protect internal APIs and raw data downloads from crawler scraping
+Disallow: /api/
+
+Sitemap: /sitemap.xml

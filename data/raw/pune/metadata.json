@@ -1,0 +1,19 @@
+{
+  "id": "pune-traffic",
+  "name": "Pune Heterogeneous Traffic Count Dataset",
+  "source": "Pune Metropolitan (Alankar, Jehangir, RTO Chowk)",
+  "filename": "traffic.zip",
+  "file_type": "zip",
+  "file_size_bytes": 1484,
+  "upload_timestamp": "2026-11-28T22:48:10.683762+00:00",
+  "status": "processed",
+  "file_count": 1,
+  "raw_files": [
+    "pune_traffic.zip",
+    "pune_traffic_test.csv"
+  ],
+  "total_records": 6,
+  "processed_records": 5,
+  "processed_file_path": "C:\\Users\\Sairam\\Desktop\\Traffic Pattern Forecasting\\data\\processed\\pune\\cleaned_traffic.csv",
+  "error_message": null
+}

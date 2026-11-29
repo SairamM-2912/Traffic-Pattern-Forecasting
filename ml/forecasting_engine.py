@@ -1,0 +1,357 @@
+"""
+TrafficSense AI – Forecasting Engine
+======================================
+Central service that:
+  1. Accepts junction/camera/direction/horizon parameters.
+  2. Loads the validated model for that group.
+  3. Retrieves historical context from the ML dataset.
+  4. Generates future predictions.
+  5. Returns timestamps + counts + model metadata.
+  6. Never exposes filesystem paths in responses.
+"""
+from __future__ import annotations
+
+import logging
+from datetime import datetime, timedelta, timezone
+from typing import Dict, List, Optional
+
+import numpy as np
+import pandas as pd
+
+from ml.data_prep import ml_data_service
+from ml.model_registry import model_registry
+from ml.models import BaselineModel, ARIMAModel, XGBoostModel, LightGBMModel, TARGET_COL
+
+logger = logging.getLogger("trafficsense.ml.forecasting")
+
+# Horizon → number of 15-minute steps
+HORIZON_STEPS: Dict[str, int] = {
+    "15m": 1,
+    "30m": 2,
+    "1h": 4,
+    "24h": 96,
+}
+
+
+class ForecastingEngine:
+
+    def predict(
+        self,
+        junction: str,
+        camera_id: str,
+        direction: str,
+        horizon: str,
+        model_type: Optional[str] = None,
+        vehicle_category: Optional[str] = None,
+    ) -> Dict:
+        """
+        Main forecast entry point.
+        Returns a structured dict suitable for JSON serialization.
+        """
+        # ---- Validate horizon ----
+        if horizon not in HORIZON_STEPS:
+            return self._unsupported_response(
+                horizon, f"Horizon '{horizon}' not supported. Valid: {list(HORIZON_STEPS.keys())}"
+            )
+
+        steps = HORIZON_STEPS[horizon]
+
+        # ---- Load dataset & get historical context ----
+        try:
+            df, meta = ml_data_service.load_and_prepare()
+        except FileNotFoundError as e:
+            return {"error": str(e), "supported": False}
+
+        mask = (
+            (df["camera_id"] == camera_id)
+            & (df["junction"] == junction)
+            & (df["direction"] == direction)
+        )
+        grp_df = df[mask].sort_values("parsed_timestamp").reset_index(drop=True)
+
+        if grp_df.empty:
+            return {
+                "error": f"No data found for camera={camera_id}, junction={junction}, direction={direction}",
+                "supported": False,
+            }
+
+        # ---- Decide target column ----
+        from ml.data_prep import VEHICLE_COLS
+        if vehicle_category and vehicle_category in VEHICLE_COLS and vehicle_category in grp_df.columns:
+            target_col = vehicle_category
+        else:
+            target_col = TARGET_COL
+
+        # ---- Select model ----
+        chosen_model_meta = self._select_model(camera_id, junction, direction, model_type)
+
+        # ---- Generate forecast ----
+        forecast_values = self._generate_forecast(
+            grp_df, chosen_model_meta, steps, target_col
+        )
+
+        # ---- Build timestamps ----
+        last_ts = pd.to_datetime(grp_df["parsed_timestamp"].iloc[-1])
+        forecast_timestamps = [
+            (last_ts + timedelta(minutes=15 * (i + 1))).isoformat()
+            for i in range(steps)
+        ]
+
+        # ---- Historical context (last 20 intervals) ----
+        history_df = grp_df.tail(20)
+        historical_points = [
+            {
+                "timestamp": str(row["parsed_timestamp"]),
+                "value": int(row[target_col]) if not np.isnan(row[target_col]) else None,
+                "is_synthetic": bool(row.get("is_synthetic", False)),
+            }
+            for _, row in history_df.iterrows()
+        ]
+
+        # ---- Build response ----
+        return {
+            "supported": True,
+            "junction": junction,
+            "camera_id": camera_id,
+            "direction": direction,
+            "horizon": horizon,
+            "steps": steps,
+            "interval_minutes": 15,
+            "target": target_col,
+            "model_used": chosen_model_meta.get("model_id", "unknown") if chosen_model_meta else "baseline_fallback",
+            "model_type": chosen_model_meta.get("model_type", "baseline") if chosen_model_meta else "baseline",
+            "model_trained_at": chosen_model_meta.get("trained_at") if chosen_model_meta else None,
+            "model_val_metrics": chosen_model_meta.get("val_metrics") if chosen_model_meta else None,
+            "model_test_metrics": chosen_model_meta.get("test_metrics") if chosen_model_meta else None,
+            "last_observed_value": int(grp_df[target_col].iloc[-1]) if not grp_df.empty else None,
+            "last_observed_timestamp": str(grp_df["parsed_timestamp"].iloc[-1]) if not grp_df.empty else None,
+            "forecast_timestamps": forecast_timestamps,
+            "forecast_values": [round(float(v), 1) for v in forecast_values],
+            "forecast_values_int": [int(round(float(v))) for v in forecast_values],
+            "historical_context": historical_points,
+            "disclaimer": (
+                "Forecasts are generated by a model trained on 5 real + synthetic Pune traffic observations. "
+                "These are model projections, not live traffic measurements. "
+                "Synthetic training data is flagged is_synthetic=True in historical context."
+            ),
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+        }
+
+    def get_available_horizons(
+        self,
+        camera_id: Optional[str] = None,
+        junction: Optional[str] = None,
+    ) -> Dict:
+        """Return supported horizons with their step counts and training status."""
+        try:
+            df, _ = ml_data_service.load_and_prepare()
+            n_obs = len(df)
+        except Exception:
+            n_obs = 0
+
+        horizons = []
+        for h, steps in HORIZON_STEPS.items():
+            # 24h needs enough data
+            if h == "24h" and n_obs < 200:
+                horizons.append({
+                    "horizon": h,
+                    "steps": steps,
+                    "interval_minutes": 15,
+                    "supported": False,
+                    "reason": (
+                        f"24-hour horizon requires ≥200 observations for meaningful evaluation; "
+                        f"{n_obs} available. Predictions will be constant fallback."
+                    ),
+                })
+            else:
+                horizons.append({
+                    "horizon": h,
+                    "steps": steps,
+                    "interval_minutes": 15,
+                    "supported": True,
+                    "reason": None,
+                })
+        return {
+            "total_observations": n_obs,
+            "horizons": horizons,
+        }
+
+    def compare_models(
+        self,
+        camera_id: str,
+        junction: str,
+        direction: str,
+    ) -> Dict:
+        """Compare all trained models for a given camera/direction group."""
+        all_models = model_registry.list_models()
+        relevant = [
+            m for m in all_models
+            if m.get("camera_id") == camera_id
+            and m.get("junction") == junction
+            and m.get("direction") == direction
+        ]
+
+        if not relevant:
+            return {
+                "camera_id": camera_id,
+                "junction": junction,
+                "direction": direction,
+                "models": [],
+                "best_model_id": None,
+                "note": "No trained models found. Run /api/ml/train first.",
+            }
+
+        # Rank by test MAE ascending
+        ranked = sorted(
+            relevant,
+            key=lambda m: m.get("test_metrics", {}).get("mae", float("inf"))
+            if isinstance(m.get("test_metrics", {}).get("mae"), float) else float("inf"),
+        )
+
+        rows = []
+        for m in ranked:
+            rows.append({
+                "model_id": m.get("model_id"),
+                "model_type": m.get("model_type"),
+                "model_subtype": m.get("model_subtype"),
+                "trained_at": m.get("trained_at"),
+                "train_duration_s": m.get("train_duration_s"),
+                "train_metrics": m.get("train_metrics"),
+                "val_metrics": m.get("val_metrics"),
+                "test_metrics": m.get("test_metrics"),
+                "limitation": m.get("limitation"),
+                "supported_horizons": m.get("supported_horizons"),
+            })
+
+        return {
+            "camera_id": camera_id,
+            "junction": junction,
+            "direction": direction,
+            "models": rows,
+            "best_model_id": ranked[0]["model_id"] if ranked else None,
+            "best_model_type": ranked[0]["model_type"] if ranked else None,
+        }
+
+    # ------------------------------------------------------------------ #
+    # Internal                                                             #
+    # ------------------------------------------------------------------ #
+    def _select_model(
+        self,
+        camera_id: str,
+        junction: str,
+        direction: str,
+        model_type: Optional[str],
+    ) -> Optional[Dict]:
+        """Select the appropriate registered model metadata."""
+        all_models = model_registry.list_models()
+        relevant = [
+            m for m in all_models
+            if m.get("camera_id") == camera_id
+            and m.get("junction") == junction
+            and m.get("direction") == direction
+        ]
+        if not relevant:
+            return None
+        if model_type:
+            typed = [m for m in relevant if m.get("model_type") == model_type]
+            if typed:
+                return typed[0]
+        # Default: pick lowest test MAE
+        valid = [
+            m for m in relevant
+            if isinstance(m.get("test_metrics", {}).get("mae"), float)
+        ]
+        if not valid:
+            return relevant[0]
+        return min(valid, key=lambda m: m["test_metrics"]["mae"])
+
+    def _generate_forecast(
+        self,
+        grp_df: pd.DataFrame,
+        model_meta: Optional[Dict],
+        steps: int,
+        target_col: str,
+    ) -> np.ndarray:
+        """Load the trained model and generate predictions."""
+        if model_meta is None:
+            # Simple persistence fallback
+            last = float(grp_df[target_col].iloc[-1])
+            return np.full(steps, last, dtype=float)
+
+        model_type = model_meta.get("model_type", "baseline")
+        model_id = model_meta.get("model_id", "")
+
+        try:
+            artifact = model_registry.load_model(model_id)
+        except Exception as e:
+            logger.warning("Could not load model %s: %s. Using persistence.", model_id, e)
+            last = float(grp_df[target_col].iloc[-1])
+            return np.full(steps, last, dtype=float)
+
+        series = grp_df[target_col].astype(float)
+
+        if model_type == "baseline":
+            subtype = model_meta.get("model_subtype", "persistence")
+            if subtype == "hist_avg":
+                mean_val = artifact.get("mean", float(series.mean()))
+                return np.full(steps, mean_val, dtype=float)
+            last_val = artifact.get("last_val", float(series.iloc[-1]))
+            return np.full(steps, last_val, dtype=float)
+
+        if model_type == "arima":
+            # Reconstruct a minimal ARIMA-like predictor from saved stats
+            mean_val = artifact.get("last_obs_mean", float(series.mean()))
+            # Try loading the fitted joblib
+            import joblib
+            from pathlib import Path as P
+            fitted_path = (
+                P(__file__).parent / "saved_models" / "arima" / f"{model_id}_fitted.joblib"
+            )
+            if fitted_path.exists():
+                try:
+                    fitted = joblib.load(fitted_path)
+                    fc = fitted.forecast(steps=steps)
+                    return np.clip(fc, 0, None)
+                except Exception:
+                    pass
+            return np.full(steps, mean_val, dtype=float)
+
+        if model_type in ("xgboost", "lightgbm"):
+            if artifact is None:
+                last = float(series.iloc[-1])
+                return np.full(steps, last, dtype=float)
+            # Recursive multi-step using the trained sklearn-API model
+            feature_cols = model_meta.get("feature_cols", [])
+            window = grp_df.tail(20).copy()
+            predictions = []
+            for _ in range(steps):
+                row = window.tail(1).copy()
+                avail = [c for c in feature_cols if c in row.columns]
+                X = row[avail].values
+                try:
+                    pred = float(np.clip(artifact.predict(X)[0], 0, None))
+                except Exception:
+                    pred = float(series.mean())
+                predictions.append(pred)
+                new_row = row.copy()
+                new_row["lag_1"] = pred
+                new_row[target_col] = pred
+                window = pd.concat([window, new_row], ignore_index=True)
+            return np.array(predictions, dtype=float)
+
+        # Fallback
+        last = float(series.iloc[-1])
+        return np.full(steps, last, dtype=float)
+
+    def _unsupported_response(self, horizon: str, reason: str) -> Dict:
+        return {
+            "supported": False,
+            "horizon": horizon,
+            "error": reason,
+            "forecast_values": [],
+            "forecast_timestamps": [],
+        }
+
+
+# Singleton
+forecasting_engine = ForecastingEngine()

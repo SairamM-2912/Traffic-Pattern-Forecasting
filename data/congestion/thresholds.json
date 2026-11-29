@@ -1,0 +1,44 @@
+{
+  "thresholds": [
+    {
+      "junction": "Alankar Chowk",
+      "direction": "Northbound",
+      "low_cutoff": 69.0,
+      "moderate_cutoff": 85.0,
+      "high_cutoff": 108.7,
+      "methodology": "Empirical historical percentiles: Low (<P50), Moderate (P50-P75), High (P75-P90), Severe (>=P90)",
+      "updated_at": "2026-11-28T20:19:21.801108+00:00",
+      "is_provisional": false
+    },
+    {
+      "junction": "Jehangir Chowk",
+      "direction": "Northbound",
+      "low_cutoff": 69.0,
+      "moderate_cutoff": 85.0,
+      "high_cutoff": 108.7,
+      "methodology": "Empirical historical percentiles: Low (<P50), Moderate (P50-P75), High (P75-P90), Severe (>=P90)",
+      "updated_at": "2026-11-28T20:19:21.801108+00:00",
+      "is_provisional": true
+    },
+    {
+      "junction": "RTO Chowk",
+      "direction": "Northbound",
+      "low_cutoff": 69.0,
+      "moderate_cutoff": 85.0,
+      "high_cutoff": 108.7,
+      "methodology": "Empirical historical percentiles: Low (<P50), Moderate (P50-P75), High (P75-P90), Severe (>=P90)",
+      "updated_at": "2026-11-28T20:19:21.801108+00:00",
+      "is_provisional": true
+    }
+  ],
+  "global_default": {
+    "junction": "All Junctions (Global)",
+    "direction": "All Directions",
+    "low_cutoff": 69.0,
+    "moderate_cutoff": 85.0,
+    "high_cutoff": 108.7,
+    "methodology": "Empirical historical percentiles: Low (<P50), Moderate (P50-P75), High (P75-P90), Severe (>=P90)",
+    "updated_at": "2026-11-28T20:19:21.801108+00:00",
+    "is_provisional": false
+  }
+}

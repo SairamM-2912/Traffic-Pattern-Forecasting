@@ -1,0 +1,79 @@
+{
+  "dataset_id": "pune-traffic",
+  "evaluated_at": "2026-11-28T22:48:10.776235+00:00",
+  "total_records": 6,
+  "total_columns": 9,
+  "missing_value_summary": {
+    "Timestamp": {
+      "count": 0,
+      "percentage": 0.0,
+      "status": "clean"
+    },
+    "Camera_ID": {
+      "count": 0,
+      "percentage": 0.0,
+      "status": "clean"
+    },
+    "Junction": {
+      "count": 0,
+      "percentage": 0.0,
+      "status": "clean"
+    },
+    "Direction": {
+      "count": 0,
+      "percentage": 0.0,
+      "status": "clean"
+    },
+    "Two_Wheeler": {
+      "count": 0,
+      "percentage": 0.0,
+      "status": "clean"
+    },
+    "Auto_Rickshaw": {
+      "count": 0,
+      "percentage": 0.0,
+      "status": "clean"
+    },
+    "Car": {
+      "count": 0,
+      "percentage": 0.0,
+      "status": "clean"
+    },
+    "Bus": {
+      "count": 0,
+      "percentage": 0.0,
+      "status": "clean"
+    },
+    "Truck": {
+      "count": 2,
+      "percentage": 33.33,
+      "status": "critical"
+    }
+  },
+  "duplicate_record_count": 1,
+  "duplicate_record_percentage": 16.67,
+  "invalid_value_summary": {
+    "negative_traffic_counts": {},
+    "corrupted_timestamps": 0,
+    "total_invalid_anomalies": 0
+  },
+  "timestamp_consistency": {
+    "has_timestamp_column": true,
+    "column_name": "Timestamp",
+    "sampling_interval": "15m",
+    "gap_occurrences": 0,
+    "temporal_span_days": 0.04
+  },
+  "camera_coverage_summary": {
+    "total_cameras": 1,
+    "cameras_detected": [
+      "CAM_ALANKAR_01"
+    ],
+    "average_records_per_camera": 6.0
+  },
+  "overall_health_score": 93.5,
+  "recommendations": [
+    "Deduplicate 1 exact duplicate observations during preprocessing.",
+    "Apply zero-fill imputation for unobserved vehicle category counts in multi-modal traffic matrices."
+  ]
+}
